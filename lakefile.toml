@@ -1,0 +1,10 @@
+name = "tfm"
+version = "0.1.0"
+defaultTargets = ["tfm"]
+
+[[lean_lib]]
+name = "Tfm"
+
+[[lean_exe]]
+name = "tfm"
+root = "Main"

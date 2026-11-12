@@ -1,4 +1,30 @@
-# Pautas de elaboración
+# Meta
+
+We're on very, very early iterations. I'll probably move this list to verso itself so it becomes a section. Some stuff I want to see happen, no matter what:
+
+- [ ] Compiles to web
+  - [ ] Ideally to https://asmilex.casa/applied-category-theory
+  - [ ] would let Íker and others review my work early.
+- [ ] Compiles to PDF
+  - [ ] Ideally using my own typst template, ilm'. that'd mean converting from tex to typst, then applying my own template. pandoc would be needed (that can be on the nix env.)
+- [ ] I can formalize category theory using Lean, building little structures along the way — the simplest element would be a functor that obveys its formal laws.
+- [ ] english?
+- [ ] point to the repo (+ web + pdf) on the first pages.
+- [ ] ai disclosure.
+- [ ] authors.
+
+Wishlists:
+
+- [ ] diagrams
+  - [ ] Interactive (show categories via functors mapping objects to objects, functions to functions?) — in that case, keyframes for printing on pdf.
+- [ ] styling.
+  - [ ] need to decide typography, colors, etc. On pdf, leaning towards crimson pro + iosevka as in ilm'. On web, not sure. Safest bet is inter (inter is king) + iosevka (oh all of those can be set on the nix env.)
+- [ ] metacomments, similar to my typst' `todo` markers on red. work with the garage door up, inline everything, screw correctness during the creative process. would let others comment on my work. that includes both robot and humans.
+
+
+## Pautas de elaboración
+
+_beware: agent slop. I'll clean this thing later on. I let this thing gather requirements while planning what I wanted to talk about and used the readme to info dump everything_.
 
 Fuente: [Pautas de elaboración del Trabajo de Fin de Máster (TFM)](https://iuma.unizar.es/sites/iuma/files/archivos/master-mimec/styleguide_TFMmate.pdf)
 
