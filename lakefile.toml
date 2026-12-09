@@ -10,6 +10,15 @@ rev = "v4.35.0"
 [[lean_lib]]
 name = "Tfm"
 
+# Output paths and Verso settings, shared by every executable.
+[[lean_lib]]
+name = "Config"
+
 [[lean_exe]]
 name = "tfm"
 root = "Main"
+
+# Development server with live reload: `lake exe dev`.
+[[lean_exe]]
+name = "dev"
+root = "Dev"

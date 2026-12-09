@@ -9,14 +9,14 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
       in {
-        # elan instala la versión de Lean fijada en lean-toolchain.
-        # Verso y Mathlib exigen una versión exacta, así que no usamos
-        # el lean4 de nixpkgs.
+        # elan installs the Lean version pinned in lean-toolchain.
+        # Verso and Mathlib require an exact version, so we don't use
+        # the lean4 package from nixpkgs.
         devShells.default = pkgs.mkShellNoCC {
           packages = [ pkgs.elan ];
-          # El stdenv de Darwin fija macOS 14 como objetivo, pero el
-          # toolchain de Lean trae bibliotecas compiladas para 15 y el
-          # enlazador avisa en cada build.
+          # Darwin's stdenv targets macOS 14, but the Lean toolchain
+          # ships libraries built for 15 and the linker warns on every
+          # build.
           shellHook = "unset MACOSX_DEPLOYMENT_TARGET";
         };
       });

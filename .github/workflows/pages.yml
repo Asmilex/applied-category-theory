@@ -27,8 +27,8 @@ jobs:
             | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      # Verso tarda unos minutos en compilarse; la caché evita repetirlo
-      # mientras no cambien la toolchain ni las dependencias.
+      # Verso takes a few minutes to build; the cache avoids redoing it
+      # as long as the toolchain and dependencies don't change.
       - uses: actions/cache@v4
         with:
           path: .lake
@@ -39,12 +39,14 @@ jobs:
       - name: Build
         run: lake build
 
-      - name: Generate HTML
-        run: lake exe tfm --output _out
+      # `tfm web` publishes where it wrote the site as the `tfm-web-output` step output.
+      - name: Generate website
+        id: web
+        run: lake exe tfm web
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _out/html-multi
+          path: ${{ steps.web.outputs.tfm-web-output }}
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
