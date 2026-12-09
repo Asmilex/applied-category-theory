@@ -1,3 +1,20 @@
--- This module serves as the root of the `Tfm` library.
--- Import modules here that should be built as part of the library.
-import Tfm.Basic
+import VersoManual
+import Tfm.Funtores
+
+open Verso.Genre Manual
+open Verso.Genre.Manual.InlineLean
+
+set_option pp.rawOnError true
+
+#doc (Manual) "Teoría de categorías aplicada" =>
+%%%
+authors := ["Andrés Millán Muñoz"]
+shortTitle := "TFM"
+%%%
+
+Trabajo de Fin de Máster del Máster en Modelización e Investigación Matemática, Estadística y Computación (Universidad de Zaragoza).
+
+Este documento está en construcción. La versión web se genera con Verso a partir del código en
+[GitHub](https://github.com/Asmilex/applied-category-theory).
+
+{include 1 Tfm.Funtores}

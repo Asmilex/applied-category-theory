@@ -75,3 +75,13 @@ Fuente: [Pautas de elaboración del Trabajo de Fin de Máster (TFM)](https://ium
 - [Anexo I: Impreso para la propuesta de trabajo fin de máster](https://ciencias.unizar.es/sites/ciencias/files/users/fmlou/pdf/Asuntos_academicos/anexo_i_master_rell.pdf): formulario de propuesta de TFM, con director, codirector y ponente (y si son doctores). Incluye la regla de que el personal investigador contratado para un proyecto solo puede participar como codirector.
 - [Memoria justificativa del Máster](https://ciencias.unizar.es/sites/ciencias/files/users/fmlou/pdf/Asuntos_academicos/memoriamastermodmatinv.pdf): memoria del título aprobada por ANECA. Describe qué debe ser un TFM y permite que un profesional de la empresa o centro tecnológico colabore en la dirección, pero no dice quién puede dirigir.
 - [Fechas y procedimiento sobre el TFM en la Facultad de Ciencias](https://ciencias.unizar.es/sites/ciencias/files/users/fmlou/pdf/Asuntos_academicos/protocolo_tfm_general.pdf): calendario resumido del TFM. Los directores presentan propuestas (Anexo I) antes del 15 de octubre y la oferta definitiva se publica antes del 1 de noviembre. El estudiante entrega el acuerdo de tutela (Anexo II) antes del 10 de noviembre (TFM anual) o del 14 de febrero (segundo semestre), y la asignación se publica antes del 15 de noviembre o del 1 de marzo. El depósito (Anexo III, vía DEPOSITA) y el informe del director (Anexo IV) se entregan 6 días lectivos antes del periodo de defensa. Es un documento informativo; manda el PRC-001.
+
+# Compilar
+
+```sh
+lake build                    # la primera vez compila Verso (unos minutos)
+lake exe tfm --output _out    # genera la web en _out/html-multi
+python3 -m http.server -d _out/html-multi
+```
+
+Cada push a `main` despliega la web en GitHub Pages (`.github/workflows/pages.yml`).
