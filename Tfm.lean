@@ -1,12 +1,13 @@
 import VersoManual
 import Tfm.Funtores
+import Tfm.MetaStuff
 
 open Verso.Genre Manual
 open Verso.Genre.Manual.InlineLean
 
 set_option pp.rawOnError true
 
-#doc (Manual) "Teoría de categorías aplicada" =>
+#doc (Manual) "Applied Category Theory" =>
 %%%
 authors := ["Andrés Millán Muñoz"]
 shortTitle := "TFM"
@@ -18,3 +19,4 @@ Este documento está en construcción. La versión web se genera con Verso a par
 [GitHub](https://github.com/Asmilex/applied-category-theory).
 
 {include 1 Tfm.Funtores}
+{include 1 Tfm.MetaStuff}
