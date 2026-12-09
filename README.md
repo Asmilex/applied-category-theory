@@ -1,3 +1,11 @@
+# Compilar
+
+```sh
+lake build                    # la primera vez compila Verso (unos minutos)
+lake exe tfm --output _out    # genera la web en _out/html-multi
+python3 -m http.server -d _out/html-multi
+```
+
 # Meta
 
 We're on very, very early iterations. I'll probably move this list to verso itself so it becomes a section. Some stuff I want to see happen, no matter what:
@@ -31,6 +39,8 @@ Fuente: [Pautas de elaboración del Trabajo de Fin de Máster (TFM)](https://ium
 1. Tal y como se concreta en la memoria de esta titulación, aprobada por ANECA, el TFM debe consistir en la realización y presentación de un trabajo original elemental en alguna de las áreas de matemáticas representada en el máster, o bien en la modelización, análisis y resolución de un problema real surgido en una empresa o centro de investigación tecnológico, hasta desarrollar, si fuera necesario, una aplicación informática que permita la simulación numérica del fenómeno considerado. En este último caso, la dirección del trabajo podrá contar con la colaboración de un profesional de la empresa o centro tecnológico.
 
 2. La extensión del TFM será de entre 40 y 80 páginas de contenido relevante, aparte de las páginas dedicadas al título, índice, o agradecimientos. Los contenidos accesorios o ilustrativos como por ejemplo código informático o aclaraciones podrán ser añadidos en forma de apéndices.
+
+   > **Actualización (curso 26/27, aviso del coordinador):** la Universidad de Zaragoza aprobó que la memoria tenga **un máximo de 50 páginas**, sin contar los anexos (gráficos, índice, bibliografía, código fuente, etc.). Esto sustituye al rango 40-80 de la guía. La calidad se valora independientemente de la extensión.
 
 3. El TFM contendrá al menos los siguientes apartados:
 
@@ -68,6 +78,18 @@ Fuente: [Pautas de elaboración del Trabajo de Fin de Máster (TFM)](https://ium
 
 9. La memoria del TFM se entregará en un documento en formato pdf al responsable del Máster de la Universidad en la que se ha realizado la matrícula, que es la misma donde se defenderá dicho TFM.
 
+   > **Actualización (curso 26/27):** al depositar la memoria, enviar también una copia por correo al coordinador del Máster, Jorge Delgado (jorgedel@unizar.es), para que la reenvíe cuanto antes al tribunal.
+
+# Plazos (curso 26/27)
+
+Según el aviso del coordinador, para el TFM de segundo semestre:
+
+- **Antes del 14 de febrero de 2027:** propuesta (Anexo I) y acuerdo de tutela (Anexo II), rellenos y firmados por los responsables.
+- **Antes del 1 de marzo de 2027:** asignación y publicación final de los trabajos.
+- **Depósito:** en DEPOSITA, 6 días lectivos antes del periodo de defensa (ver el protocolo más abajo), y con copia por correo al coordinador.
+
+Si el director o los directores pertenecen a departamentos sin docencia en el máster, hace falta un ponente que sí sea de esos departamentos: un profesor del máster de la UZ relacionado con los directores o con el tema del TFM.
+
 # Normativa
 
 - [Texto Refundido del Reglamento de los TFG y TFM de la Universidad de Zaragoza](https://ciencias.unizar.es/sites/ciencias/files/users/fmlou/pdf/Asuntos_academicos/normativa_tfe.pdf): reglamento general de la UZ (Resolución de 17 de mayo de 2018). El artículo 5 (Dirección) fija quién puede dirigir: al menos un director o codirector de la plantilla docente o investigadora de la UZ (si no, hace falta un ponente de la UZ), como máximo tres codirectores incluido el ponente, y es necesario ser doctor para dirigir un TFM.
@@ -75,13 +97,16 @@ Fuente: [Pautas de elaboración del Trabajo de Fin de Máster (TFM)](https://ium
 - [Anexo I: Impreso para la propuesta de trabajo fin de máster](https://ciencias.unizar.es/sites/ciencias/files/users/fmlou/pdf/Asuntos_academicos/anexo_i_master_rell.pdf): formulario de propuesta de TFM, con director, codirector y ponente (y si son doctores). Incluye la regla de que el personal investigador contratado para un proyecto solo puede participar como codirector.
 - [Memoria justificativa del Máster](https://ciencias.unizar.es/sites/ciencias/files/users/fmlou/pdf/Asuntos_academicos/memoriamastermodmatinv.pdf): memoria del título aprobada por ANECA. Describe qué debe ser un TFM y permite que un profesional de la empresa o centro tecnológico colabore en la dirección, pero no dice quién puede dirigir.
 - [Fechas y procedimiento sobre el TFM en la Facultad de Ciencias](https://ciencias.unizar.es/sites/ciencias/files/users/fmlou/pdf/Asuntos_academicos/protocolo_tfm_general.pdf): calendario resumido del TFM. Los directores presentan propuestas (Anexo I) antes del 15 de octubre y la oferta definitiva se publica antes del 1 de noviembre. El estudiante entrega el acuerdo de tutela (Anexo II) antes del 10 de noviembre (TFM anual) o del 14 de febrero (segundo semestre), y la asignación se publica antes del 15 de noviembre o del 1 de marzo. El depósito (Anexo III, vía DEPOSITA) y el informe del director (Anexo IV) se entregan 6 días lectivos antes del periodo de defensa. Es un documento informativo; manda el PRC-001.
+- [Normativa de la Facultad de Ciencias sobre TFG y TFM (2014)](https://ciencias.unizar.es/sites/ciencias/files/users/fmlou/pdf/Asuntos_academicos/2014_normativafacultadtfgym.pdf): adaptación del reglamento general a la Facultad (acuerdo de Junta de 15 de diciembre de 2014).
+- Índices de normativa: [página del máster](https://ciencias.unizar.es/master-en-modelizacion-e-investigacion-matematica-estadistica-y-computacion-2014-15) y [normativas de asuntos académicos](https://ciencias.unizar.es/normativas-asuntos-academicos).
 
-# Compilar
+# Licencia y derechos de autor
 
-```sh
-lake build                    # la primera vez compila Verso (unos minutos)
-lake exe tfm --output _out    # genera la web en _out/html-multi
-python3 -m http.server -d _out/html-multi
-```
+- El artículo 14 del reglamento de la UZ garantiza los derechos de autor «conforme a la legislación vigente». La autoría es del estudiante y ninguna norma impone una licencia para publicar el trabajo por otros medios.
+- El artículo 13.4 y el PRC-001 (6.6) dicen que, si estudiante y director dan su conformidad, el trabajo pasa al repositorio abierto Zaguán. Al depositar en [DEPOSITA](https://deposita.unizar.es) se elige entre acceso restringido y acceso completo. Con acceso completo, el trabajo queda bajo **CC BY-NC-SA 4.0**.
+- Si el TFM se hiciera con una empresa bajo acuerdo de confidencialidad, habría que respetarlo. No es nuestro caso.
+- Este repositorio usa **CC BY-NC-SA 4.0** para el texto, la misma licencia que Zaguán, y **Apache 2.0** para el código Lean (ver [LICENSE](LICENSE)).
 
-Cada push a `main` despliega la web en GitHub Pages (`.github/workflows/pages.yml`).
+# Licencia
+
+El texto está bajo [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt) y el código bajo [Apache 2.0](LICENSES/Apache-2.0.txt). Los detalles están en [LICENSE](LICENSE).
