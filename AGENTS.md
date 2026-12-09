@@ -1,0 +1,2 @@
+- use english.
+- lean on Lean as much as possible. A single language.
