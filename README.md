@@ -105,8 +105,3 @@ Si el director o los directores pertenecen a departamentos sin docencia en el m�
 - El artículo 14 del reglamento de la UZ garantiza los derechos de autor «conforme a la legislación vigente». La autoría es del estudiante y ninguna norma impone una licencia para publicar el trabajo por otros medios.
 - El artículo 13.4 y el PRC-001 (6.6) dicen que, si estudiante y director dan su conformidad, el trabajo pasa al repositorio abierto Zaguán. Al depositar en [DEPOSITA](https://deposita.unizar.es) se elige entre acceso restringido y acceso completo. Con acceso completo, el trabajo queda bajo **CC BY-NC-SA 4.0**.
 - Si el TFM se hiciera con una empresa bajo acuerdo de confidencialidad, habría que respetarlo. No es nuestro caso.
-- Este repositorio usa **CC BY-NC-SA 4.0** para el texto, la misma licencia que Zaguán, y **Apache 2.0** para el código Lean (ver [LICENSE](LICENSE)).
-
-# Licencia
-
-El texto está bajo [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt) y el código bajo [Apache 2.0](LICENSES/Apache-2.0.txt). Los detalles están en [LICENSE](LICENSE).
