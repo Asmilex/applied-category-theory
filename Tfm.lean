@@ -1,4 +1,5 @@
 import VersoManual
+import Tfm.Frontpage
 import Tfm.Funtores
 import Tfm.MetaStuff
 
@@ -9,14 +10,11 @@ set_option pp.rawOnError true
 
 #doc (Manual) "Applied Category Theory" =>
 %%%
-authors := ["Andrés Millán Muñoz"]
-shortTitle := "TFM"
+authors := [Tfm.Frontpage.author]
+shortTitle := "ACT"
 %%%
 
-Trabajo de Fin de Máster del Máster en Modelización e Investigación Matemática, Estadística y Computación (Universidad de Zaragoza).
-
-Este documento está en construcción. La versión web se genera con Verso a partir del código en
-[GitHub](https://github.com/Asmilex/applied-category-theory).
+{Tfm.Frontpage.frontpage}
 
 {include 1 Tfm.Funtores}
 {include 1 Tfm.MetaStuff}
