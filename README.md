@@ -3,7 +3,7 @@
 ```sh
 lake build
 lake exe tfm web              # generates the website 
-lake exe tfm pdf              # generates the PDF 
+lake exe tfm pdf              # generates the PDF into tfm.pdf
 ```
 
 Live server with hot-reloading for development purposes:
@@ -11,6 +11,8 @@ Live server with hot-reloading for development purposes:
 ```sh
 lake exe dev                  
 ```
+
+Use the nix flake to setup the environment.
 
 ## Pautas de elaboración
 
