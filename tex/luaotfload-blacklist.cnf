@@ -1,0 +1,11 @@
+% Fonts LuaLaTeX must not index. `lake exe tfm pdf` puts this directory on TEXINPUTS.
+%
+% luaotfload scans every system font to build its font database. On a machine with many fonts
+% installed (huge .ttc collections, for instance) that takes many minutes, and the book only uses
+% fonts shipped with TeX Live anyway. Entries that are directories exclude everything under them.
+/Users
+/Library/Fonts
+/System/Library/Fonts
+/Network/Library/Fonts
+/usr/share/fonts
+/usr/local/share/fonts
