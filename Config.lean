@@ -1,12 +1,4 @@
 import VersoManual
-
-/-!
-# Build configuration
-
-The single source of truth for where the book is generated and how Verso renders it.
-`lake exe tfm`, `lake exe dev` and CI all read from here; nothing else should spell out a path.
--/
-
 open Verso.Genre.Manual
 
 namespace Config
@@ -20,14 +12,27 @@ def webDir : System.FilePath := outDir / "html-multi"
 /-- The TeX sources. Verso writes them to `tex/main.tex` inside its destination. -/
 def texDir : System.FilePath := outDir / "tex"
 
-/-- The final PDF. -/
-def pdfFile : System.FilePath := outDir / "tfm.pdf"
+/--
+TeX support files that are checked in, such as `luaotfload-blacklist.cnf`. `lake exe tfm pdf`
+adds it to `TEXINPUTS`.
+-/
+def texSupportDir : System.FilePath := "tex"
+
+/--
+The final PDF. Unlike everything else it lives outside `outDir`: it is committed to the repository
+so that it can be linked from the book. `Tfm.Frontpage.pdfUrl` points to it on GitHub: keep it in
+sync if this moves.
+-/
+def pdfFile : System.FilePath := "tfm.pdf"
 
 /--
 Name of the GitHub Actions step output that holds `webDir`.
 CI reads it as `steps.<id>.outputs.tfm-web-output`.
 -/
 def webOutputKey : String := "tfm-web-output"
+
+/-- Name of the GitHub Actions step output that holds `pdfFile`. -/
+def pdfOutputKey : String := "tfm-pdf-output"
 
 /-- Settings shared by every output format. -/
 def render : RenderConfig where
@@ -39,10 +44,7 @@ def render : RenderConfig where
   sourceLink := some "https://github.com/Asmilex/applied-category-theory"
   issueLink := some "https://github.com/Asmilex/applied-category-theory/issues"
 
-/-- Settings for `lake exe tfm web`. -/
 def web : RenderConfig := { render with emitHtmlMulti := .immediately }
-
-/-- Settings for `lake exe tfm pdf`. -/
 def tex : RenderConfig := { render with emitTeX := true }
 
 end Config

@@ -18,6 +18,12 @@ def university : String := "University of Zaragoza"
 def tipo : String := "Masters's thesis"
 def curso : String := "2026/2027"
 
+/-- The repository holding the sources and the committed PDF. -/
+def repo : String := "https://github.com/Asmilex/applied-category-theory"
+
+/-- The PDF, as committed by CI at `Config.pdfFile`. Keep the file name in sync with it. -/
+def pdfUrl : String := s!"{repo}/blob/main/tfm.pdf"
+
 /-- The line describing the degree. -/
 def institucion : String := s!"{tipo}. {master}. {university}, curso {curso}."
 
@@ -54,6 +60,7 @@ block_extension Block.frontpage where
       <p>"Author: "{{author}}</p>
       <p>"Co-directed by: "{{codirectores}}</p>
       <p>{{institucion}}</p>
+      <p><a href={{pdfUrl}}>"PDF"</a>" · "<a href={{repo}}>"Source code"</a></p>
     }}
   extraCss := [css]
   preamble := [texPreamble]

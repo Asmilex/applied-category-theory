@@ -11,13 +11,12 @@ set_option pp.rawOnError true
 
 TODO:
 
-- add Iker and Michel to the list of authors/codirectos (is there a particular field for that?)
 - styling
   - typography
     - aesthetics: usual clean look, like in asmilex.casa?
     - monospace: iosevka? julia mono.
       - keep in mind it needs to play nice with mathematics; e.g. ∀ ∃
-    - body: inter or variations? e.geist
+    - body: inter or variations? e.g geist
   - color
     - let's go again with monochrome + one shade? e.g. red like in asmilex.casa/raytracing?
     - duotone?

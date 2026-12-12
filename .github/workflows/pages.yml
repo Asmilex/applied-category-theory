@@ -18,14 +18,19 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      # Committing the PDF back to the repository.
+      contents: write
     steps:
+      # The full history: `tfm pdf` dates the PDF after the last commit that touched a Lean file.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Install elan
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
-            | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      # The flake provides elan and TeX Live. Using it here, rather than installing TeX Live
+      # separately, makes CI produce the same PDF bytes as a local `nix develop`, so the
+      # committed PDF only changes when the book does.
+      - uses: cachix/install-nix-action@v31
 
       # Verso takes a few minutes to build; the cache avoids redoing it
       # as long as the toolchain and dependencies don't change.
@@ -37,16 +42,45 @@ jobs:
             lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
 
       - name: Build
-        run: lake build
+        run: nix develop --command lake build
 
-      # `tfm web` publishes where it wrote the site as the `tfm-web-output` step output.
+      # `tfm web` and `tfm pdf` publish where they wrote their output as step outputs.
       - name: Generate website
         id: web
-        run: lake exe tfm web
+        run: nix develop --command lake exe tfm web
+
+      - name: Generate PDF
+        id: pdf
+        run: nix develop --command lake exe tfm pdf
+
+      - name: Upload the TeX log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tex-log
+          path: _out/tex/main.log
 
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ steps.web.outputs.tfm-web-output }}
+
+      # Pushes made with GITHUB_TOKEN don't trigger workflows, so this doesn't loop.
+      - name: Commit the PDF
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          PDF: ${{ steps.pdf.outputs.tfm-pdf-output }}
+        run: |
+          git add "$PDF"
+          if git diff --cached --quiet; then
+            echo "The PDF is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the PDF"
+          # Someone may have pushed while we were building.
+          git pull --rebase
+          git push
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

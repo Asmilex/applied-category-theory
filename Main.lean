@@ -38,12 +38,41 @@ def web : IO UInt32 := do
   githubOutput Config.webOutputKey Config.webDir.toString
   return 0
 
--- TODO: compile `Config.texDir / "main.tex"` into `Config.pdfFile` (lualatex, or pandoc + Typst).
+def sourceDate : IO (Option String) := do
+  let out ← IO.Process.output { cmd := "git", args := #["log", "-1", "--format=%ct", "--", "*.lean"] }
+  let date := out.stdout.trimAscii.toString
+  return if out.exitCode == 0 && !date.isEmpty then some date else none
+
+def latexmk : IO UInt32 := do
+  let date ← sourceDate
+  -- The trailing separator keeps TeX's default search path after ours.
+  let support := (← IO.currentDir) / Config.texSupportDir
+  let env := #[("TEXINPUTS", some s!"{support}{System.SearchPath.separator}")] ++
+    match date with
+    | some d => #[("SOURCE_DATE_EPOCH", some d), ("FORCE_SOURCE_DATE", some "1"), ("TZ", some "UTC")]
+    | none => #[]
+  let child ← IO.Process.spawn {
+    cmd := "latexmk"
+    args := #["-lualatex", "-interaction=nonstopmode", "-halt-on-error", "-file-line-error",
+      "main.tex"]
+    cwd := Config.texDir
+    env
+  }
+  child.wait
+
 def pdf : IO UInt32 := do
   let code ← manualMain (%doc Tfm) (options := []) (config := Config.tex)
   if code != 0 then return code
-  IO.eprintln s!"PDF generation is not implemented yet. TeX sources written to {Config.texDir}"
-  return 1
+  let code ← try latexmk catch e =>
+    IO.eprintln s!"Could not run latexmk: {e}. Is TeX Live installed (`nix develop`)?"
+    return 1
+  if code != 0 then
+    IO.eprintln s!"latexmk failed. See {Config.texDir / "main.log"}"
+    return code
+  IO.FS.writeBinFile Config.pdfFile (← IO.FS.readBinFile (Config.texDir / "main.pdf"))
+  say s!"PDF written to {Config.pdfFile}"
+  githubOutput Config.pdfOutputKey Config.pdfFile.toString
+  return 0
 
 def main : List String → IO UInt32
   | ["web"] => web
